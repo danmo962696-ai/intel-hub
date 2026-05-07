@@ -1,0 +1,378 @@
+[
+  {
+    "id": 124,
+    "title": "Permacomputing Principles",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 123,
+    "title": "Show HN: Stage CLI – An easier way of reading your AI generated changes locally",
+    "content": "Hey HN! We&#x27;re Charles and Dean. A few weeks ago we posted about Stage, a code review tool that guides you through reading a PR step by step - <a href=\"https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=47796818\">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=47796818</a>.<p>We got a lot of great feedback but also heard from many people that they wanted to have the chapters experience even before opening a PR… so we built the Stage CLI as the local, open-source version that anyone can ",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 122,
+    "title": "Dirtyfrag: Universal Linux LPE",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 121,
+    "title": "The Burning Man MOOP Map",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 120,
+    "title": "GitHub Trending: /Augani/openreel-video",
+    "content": "",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 119,
+    "title": "GitHub Trending: /aaif-goose/goose",
+    "content": "OpenReel Video - Professional browser-based video editor. Open source CapCut alternative. 100% browser-based, no installation, no cloud uploads, no watermarks.",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 118,
+    "title": "GitHub Trending: /PriorLabs/TabPFN",
+    "content": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 117,
+    "title": "GitHub Trending: /decolua/9router",
+    "content": "⚡ TabPFN: Foundation Model for Tabular Data ⚡",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 116,
+    "title": "GitHub Trending: /docusealco/docuseal",
+    "content": "🆓 Unlimited FREE AI coding. Connect Claude Code, Codex, Cursor, Cline, Copilot, Antigravity to FREE Claude/GPT/Gemini via 40+ providers. Auto-fallback, RTK -40% tokens, never hit limits.",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 115,
+    "title": "GitHub Trending: /vercel-labs/open-agents",
+    "content": "Open source DocuSign alternative. Create, fill, and sign digital documents ✍️",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 114,
+    "title": "GitHub Trending: /VectifyAI/PageIndex",
+    "content": "An open source template for building cloud agents.",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 113,
+    "title": "GitHub Trending: /addyosmani/agent-skills",
+    "content": "📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 112,
+    "title": "GitHub Trending: /LearningCircuit/local-deep-research",
+    "content": "Production-grade engineering skills for AI coding agents.",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 111,
+    "title": "GitHub Trending: /InsForge/InsForge",
+    "content": "~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local &amp; Encrypted.",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 110,
+    "title": "GitHub Trending: /z-lab/dflash",
+    "content": "InsForge is a Postgres-based backend with auth, storage, compute, hosting, and AI gateway. Built for coding agents.",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 109,
+    "title": "GitHub Trending: /Hmbown/DeepSeek-TUI",
+    "content": "DFlash: Block Diffusion for Flash Speculative Decoding",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 108,
+    "title": "GitHub Trending: /anthropics/financial-services",
+    "content": "Coding agent for DeepSeek models that runs in your terminal",
+    "source": "GitHub Trending",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 107,
+    "title": "How Cloudflare responded to the “Copy Fail” Linux vulnerability",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 106,
+    "title": "Indian matchbox labels as a visual archive",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 105,
+    "title": "ProgramBench: Can language models rebuild programs from scratch?",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 104,
+    "title": "ZAYA1-8B matches DeepSeek-R1 on math with less than 1B active parameters",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 103,
+    "title": "Boris Cherny: TI-83 Plus Basic Programming Tutorial (2004)",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 102,
+    "title": "Show HN: TRUST – Coding Rust like it's 1989",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 101,
+    "title": "Brazil's Pix Payment System Faces Pressure from Visa and Mastercard",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 100,
+    "title": "OurCar: What I learned making an app for my family",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 99,
+    "title": "Show HN: Stage CLI – an easier way of reading your AI generated changes locally",
+    "content": "Hey HN! We&#x27;re Charles and Dean. A few weeks ago we posted about Stage, a code review tool that guides you through reading a PR step by step - <a href=\"https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=47796818\">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=47796818</a>.<p>We got a lot of great feedback but also heard from many people that they wanted to have the chapters experience even before opening a PR… so we built the Stage CLI as the local, open-source version that anyone can ",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 98,
+    "title": "GovernGPT (YC W24) Is Hiring Engineers to Build Thinking Systems in Montreal",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 97,
+    "title": "Nobody Reviews Compiler Output",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 96,
+    "title": "Printing Blogs",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 95,
+    "title": "Motherboard sales 'collapse' amid unprecedented shortages fueled by AI",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 94,
+    "title": "MPEG-2 Transport Stream Packaging for Media over QUIC Transport",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 93,
+    "title": "Colored Shadow Penumbra",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 92,
+    "title": "SQLite Is a Library of Congress Recommended Storage Format",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 91,
+    "title": "RaTeX: KaTeX-compatible LaTeX rendering engine in pure Rust",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 90,
+    "title": "The Self-Cancelling Subscription",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 89,
+    "title": "OpenBSD Stories: The closest thing to cute kittens (OpenBSD/zaurus)",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 88,
+    "title": "PySimpleGUI 6",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 87,
+    "title": "Principles for agent-native CLIs",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 86,
+    "title": "I want to live like Costco people",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 85,
+    "title": "Chrome removes claim of On-device Al not sending data to Google Servers",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 84,
+    "title": "Child marriages plunged when girls stayed in school in Nigeria",
+    "content": "Related: <a href=\"https:&#x2F;&#x2F;www.nature.com&#x2F;articles&#x2F;d41586-026-00796-2\" rel=\"nofollow\">https:&#x2F;&#x2F;www.nature.com&#x2F;articles&#x2F;d41586-026-00796-2</a> (<a href=\"https:&#x2F;&#x2F;archive.ph&#x2F;otvAa\" rel=\"nofollow\">https:&#x2F;&#x2F;archive.ph&#x2F;otvAa</a>)",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 83,
+    "title": "AI Slop Is Killing Online Communities",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 82,
+    "title": "DeepSeek 4 Flash local inference engine for Metal",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 81,
+    "title": "AlphaEvolve: Gemini-powered coding agent scaling impact across fields",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 80,
+    "title": "Natural Language Autoencoders: Turning Claude's Thoughts into Text",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 79,
+    "title": "Agents need control flow, not more prompts",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  },
+  {
+    "id": 78,
+    "title": "The map that keeps Burning Man honest",
+    "content": "",
+    "source": "Hacker News",
+    "platform": "科技资讯",
+    "section": "website"
+  }
+]

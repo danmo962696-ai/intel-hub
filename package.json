@@ -1,0 +1,19 @@
+{
+  "name": "intel-hub",
+  "version": "4.0.0",
+  "description": "全球信息情报中心 — AI驱动的跨平台情报聚合与精华提炼",
+  "scripts": {
+    "start": "node intel-hub/server.mjs",
+    "seed": "node intel-hub/seed-on-deploy.mjs",
+    "collect": "node intel-hub/collect.mjs",
+    "analyze": "node intel-hub/analyze.mjs",
+    "digest": "node intel-hub/digest.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "playwright-extra": "^4.3.6",
+    "puppeteer": "^24.43.0",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "tesseract.js": "^7.0.0"
+  }
+}

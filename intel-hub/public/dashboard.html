@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intel Hub — 全球信息情报中心</title>
+<style>
+:root {
+  --bg: #0a0a0f; --surface: #13131a; --surface2: #1a1a24; --border: #252530;
+  --text: #e0e0e8; --text2: #9090a0; --text3: #606070; --accent: #6366f1;
+  --urgent: #ef4444; --important: #f59e0b; --signal-strong: #22c55e;
+  --sec-platform: #6366f1; --sec-website: #22c55e; --sec-people: #f59e0b;
+  --platform-yt: #ff4444; --platform-xhs: #ff2442; --platform-bili: #fb7299;
+  --platform-dy: #ff0050; --platform-tt: #00f2ea; --platform-fb: #1877f2;
+  --radius: 10px; --radius-sm: 6px; --shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+*,*::before,*::after{ margin:0;padding:0;box-sizing:border-box; }
+body{
+  font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  background: var(--bg); color: var(--text); min-height: 100vh; display: flex;
+}
+a{ color: var(--accent); text-decoration: none; } a:hover{ text-decoration: underline; }
+
+/* Sidebar */
+.sidebar{
+  width: 220px; min-width: 220px; background: var(--surface); border-right: 1px solid var(--border);
+  padding: 20px 0; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+}
+.sidebar-logo{ padding: 0 20px 24px; font-size: 18px; font-weight: 700; letter-spacing: -.3px; }
+.sidebar-logo span{ color: var(--accent); }
+.sidebar-nav{ flex: 1; }
+.nav-item{
+  display: flex; align-items: center; gap: 10px; padding: 10px 20px; cursor: pointer;
+  color: var(--text2); border-left: 3px solid transparent; font-size: 14px; transition: .15s;
+}
+.nav-item:hover{ color: var(--text); background: var(--surface2); }
+.nav-item.active{ color: var(--text); border-left-color: var(--accent); background: var(--surface2); }
+.nav-item .badge{ margin-left: auto; background: var(--accent); color: #fff; font-size: 11px; padding: 1px 7px; border-radius: 10px; }
+.nav-icon{ font-size: 16px; width: 22px; text-align: center; }
+
+/* Main */
+.main{ flex: 1; padding: 24px 28px; overflow-y: auto; max-height: 100vh; }
+.page-title{ font-size: 22px; font-weight: 700; margin-bottom: 20px; }
+
+/* Section blocks */
+.section-block{ margin-bottom: 32px; }
+.section-header{
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.section-header .section-icon{ font-size: 24px; }
+.section-header .section-title{ font-size: 18px; font-weight: 700; }
+.section-header .section-badge{
+  font-size: 12px; color: var(--text2); background: var(--surface2);
+  padding: 3px 10px; border-radius: 12px;
+}
+.section-card-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+/* Stats Row */
+.stats-row{ display: flex; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
+.stat-card{
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 20px; flex: 1; min-width: 110px;
+}
+.stat-card .sv{ font-size: 28px; font-weight: 700; }
+.stat-card .sl{ font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+/* Platform/Group Cards */
+.group-card{
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; cursor: pointer; transition: .2s; position: relative; overflow: hidden;
+}
+.group-card::before{ content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.group-card.sec-platform::before{ background: var(--sec-platform); }
+.group-card.sec-website::before{ background: var(--sec-website); }
+.group-card.sec-people::before{ background: var(--sec-people); }
+.group-card.yt::before{ background: var(--platform-yt); }
+.group-card.xhs::before{ background: var(--platform-xhs); }
+.group-card.bili::before{ background: var(--platform-bili); }
+.group-card.dy::before{ background: var(--platform-dy); }
+.group-card.tt::before{ background: var(--platform-tt); }
+.group-card.fb::before{ background: var(--platform-fb); }
+.group-card:hover{ border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+.group-card .gc-header{ display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.group-card .gc-icon{ font-size: 28px; }
+.group-card .gc-name{ font-size: 16px; font-weight: 700; }
+.group-card .gc-meta{ display: flex; gap: 14px; font-size: 12px; color: var(--text2); }
+.gc-meta strong{ color: var(--text); }
+
+/* Tags / Badges */
+.tag{ display: inline-block; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 600; }
+.tag-urgent{ background: rgba(239,68,68,.2); color: var(--urgent); }
+.tag-important{ background: rgba(245,158,11,.2); color: var(--important); }
+.tag-strong{ background: rgba(34,197,94,.2); color: var(--signal-strong); }
+.tag-weak{ background: rgba(245,158,11,.2); color: var(--signal-weak); }
+
+/* Tables */
+.table-wrap{ overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+table{ width: 100%; border-collapse: collapse; font-size: 13px; }
+th{ text-align: left; padding: 10px 14px; background: var(--surface2); color: var(--text2); font-weight: 600; border-bottom: 1px solid var(--border); white-space: nowrap; font-size: 12px; }
+td{ padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td{ border-bottom: none; }
+tr:hover td{ background: rgba(99,102,241,.04); }
+
+/* Filter bar */
+.filter-bar{ display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+.filter-btn{
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface);
+  color: var(--text2); cursor: pointer; font-size: 13px; transition: .15s;
+}
+.filter-btn:hover{ border-color: var(--accent); color: var(--text); }
+.filter-btn.active{ background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Modal */
+.modal-overlay{ display: none; position: fixed; inset:0; background: rgba(0,0,0,.6); z-index: 100; justify-content: center; align-items: center; }
+.modal-overlay.show{ display: flex; }
+.modal{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; }
+.modal h3{ margin-bottom: 16px; }
+.modal label{ display: block; font-size: 12px; color: var(--text2); margin: 10px 0 4px; }
+.modal input,.modal select,.modal textarea{
+  width: 100%; padding: 8px 12px; background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); border-radius: var(--radius-sm); font-size: 13px; font-family: inherit;
+}
+.modal textarea{ min-height: 80px; resize: vertical; }
+.modal-actions{ display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+
+/* Buttons */
+.btn{ padding: 8px 16px; border: none; border-radius: var(--radius-sm); cursor: pointer; font-size: 13px; font-weight: 600; transition: .15s; }
+.btn-primary{ background: var(--accent); color: #fff; }
+.btn-primary:hover{ filter: brightness(1.2); }
+.btn-secondary{ background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover{ background: var(--border); }
+.btn-danger{ background: rgba(239,68,68,.2); color: var(--urgent); }
+.btn-danger:hover{ background: rgba(239,68,68,.3); }
+.empty-state{ text-align: center; padding: 40px; color: var(--text3); }
+
+/* Mind Map */
+.mind-map{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 20px; font-size: 13px; line-height: 1.8; overflow-x: auto; }
+.mind-root{ font-size: 18px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+.mind-branch{ margin-left: 20px; padding: 4px 0; }
+.mind-branch-name{ font-weight: 600; font-size: 14px; margin-bottom: 4px; cursor: pointer; }
+.mind-branch-name:hover{ color: var(--accent); }
+.mind-leaf{ margin-left: 18px; color: var(--text2); font-size: 12px; padding: 2px 0; display: flex; align-items: flex-start; gap: 6px; }
+.mind-leaf .sig{ flex-shrink: 0; }
+.mind-leaf .tit{ flex: 1; }
+.mind-leaf .det{ display: block; color: var(--text3); font-size: 11px; margin-top: 2px; }
+
+/* Theme cluster cards */
+.cluster-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.cluster-card{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; border-left: 3px solid var(--accent); }
+.cluster-card:hover{ border-color: var(--accent); }
+.cluster-card .cc-header{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.cluster-card .cc-name{ font-weight: 700; font-size: 15px; }
+.cluster-card .cc-stats{ font-size: 11px; color: var(--text2); }
+.cluster-card .cc-item{ font-size: 12px; color: var(--text2); padding: 3px 0; border-bottom: 1px solid var(--border); }
+.cluster-card .cc-item:last-child{ border-bottom: none; }
+
+/* Resonance badges */
+.resonance-bar{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.resonance-chip{ background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.resonance-chip .rc-tag{ font-weight: 600; color: var(--accent); }
+.resonance-chip .rc-count{ font-size: 10px; color: var(--text3); }
+
+/* Compact action list */
+.action-list{ background: linear-gradient(135deg, rgba(239,68,68,.08), rgba(245,158,11,.05)); border: 1px solid rgba(239,68,68,.2); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 20px; }
+.action-list h4{ color: var(--urgent); margin-bottom: 10px; font-size: 14px; }
+.action-item{ padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; display: flex; gap: 8px; align-items: flex-start; }
+.action-item:last-child{ border-bottom: none; }
+.action-num{ color: var(--urgent); font-weight: 700; flex-shrink: 0; min-width: 20px; }
+.action-src{ font-size: 10px; color: var(--text3); }
+
+/* AI Chat Panel */
+.chat-toggle{ position: fixed; bottom: 20px; right: 20px; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff; border: none; cursor: pointer; font-size: 24px; z-index: 200; box-shadow: 0 4px 16px rgba(99,102,241,.4); transition: .2s; display: flex; align-items: center; justify-content: center; }
+.chat-toggle:hover{ transform: scale(1.1); }
+.chat-toggle.active{ background: var(--text2); }
+.chat-panel{ position: fixed; bottom: 80px; right: 20px; width: 420px; max-height: 560px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); z-index: 199; display: none; flex-direction: column; box-shadow: 0 8px 32px rgba(0,0,0,.5); }
+.chat-panel.open{ display: flex; }
+.chat-header{ padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
+.chat-body{ flex: 1; overflow-y: auto; padding: 12px; min-height: 200px; max-height: 380px; display: flex; flex-direction: column; gap: 10px; }
+.chat-msg{ padding: 10px 14px; border-radius: 12px; font-size: 12px; line-height: 1.6; max-width: 90%; }
+.chat-msg.user{ background: var(--accent); color: #fff; align-self: flex-end; }
+.chat-msg.ai{ background: var(--surface2); color: var(--text); align-self: flex-start; border: 1px solid var(--border); }
+.chat-msg .cm-meta{ font-size: 10px; color: var(--text3); margin-top: 4px; }
+.chat-input-row{ display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); }
+.chat-input-row input{ flex: 1; padding: 8px 12px; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 20px; font-size: 12px; outline: none; }
+.chat-input-row input:focus{ border-color: var(--accent); }
+.chat-input-row button{ padding: 8px 16px; background: var(--accent); color: #fff; border: none; border-radius: 20px; cursor: pointer; font-size: 12px; font-weight: 600; }
+.chat-input-row button:hover{ filter: brightness(1.2); }
+.chat-quick-btns{ display: flex; gap: 6px; flex-wrap: wrap; padding: 4px 12px 8px; }
+.chat-quick-btns button{ padding: 4px 10px; background: var(--surface2); border: 1px solid var(--border); color: var(--text2); border-radius: 12px; cursor: pointer; font-size: 11px; white-space: nowrap; }
+.chat-quick-btns button:hover{ border-color: var(--accent); color: var(--text); }
+
+.back-btn{ display: inline-flex; align-items: center; gap: 6px; color: var(--text2); cursor: pointer; margin-bottom: 16px; font-size: 13px; }
+.back-btn:hover{ color: var(--text); }
+
+/* Source chips */
+.source-chip{
+  display: inline-block; background: var(--surface2); padding: 4px 10px; border-radius: 12px;
+  font-size: 12px; border: 1px solid var(--border); margin: 2px;
+}
+
+@media(max-width:768px){
+  .sidebar{ width: 60px; min-width: 60px; }
+  .sidebar-logo{ font-size: 0; padding: 0 16px 24px; }
+  .nav-item{ padding: 12px 16px; justify-content: center; }
+  .nav-item span:not(.nav-icon):not(.badge){ display: none; }
+  .badge{ display: none; }
+  .main{ padding: 16px; }
+  .section-card-grid{ grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">🔍 <span>Intel Hub</span></div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" data-page="digest"><span class="nav-icon">🧠</span> 精华</div>
+    <div class="nav-item" data-page="overview"><span class="nav-icon">📊</span> 总览</div>
+    <div class="nav-item" data-page="intel"><span class="nav-icon">🔎</span> 情报搜索</div>
+    <div class="nav-item" data-page="feed"><span class="nav-icon">📰</span> 信息流</div>
+    <div class="nav-item" data-page="builders"><span class="nav-icon">🏗️</span> AI Builders <span class="badge" id="builders-badge">0</span></div>
+    <div class="nav-item" data-page="sources"><span class="nav-icon">📡</span> 信息源</div>
+    <div class="nav-item" data-page="insights"><span class="nav-icon">💡</span> 洞察</div>
+    <div class="nav-item" data-page="opportunities"><span class="nav-icon">🚀</span> 机会</div>
+    <div class="nav-item" data-page="briefs"><span class="nav-icon">📋</span> 简报</div>
+  </nav>
+  <div style="padding:0 20px;font-size:11px;color:var(--text3)">v4.0 · 全中文</div>
+</aside>
+
+<main class="main" id="main"></main>
+
+<!-- AI Chat -->
+<button class="chat-toggle" id="chat-toggle" onclick="toggleChat()" title="AI 实时对话分析">💬</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header"><span>🤖 AI 情报分析师</span><button class="btn btn-secondary" style="font-size:11px;padding:3px 8px" onclick="toggleChat()">✕</button></div>
+  <div class="chat-quick-btns" id="chat-quick">
+    <button onclick="askAI('今天最值得关注的3个机会是什么？')">🔥 今日机会</button>
+    <button onclick="askAI('跨板块有哪些共振信号？')">🔗 共振信号</button>
+    <button onclick="askAI('有哪些紧急信号需要立即行动？')">⚡ 紧急行动</button>
+    <button onclick="askAI('各板块信息分布如何？')">📊 数据概览</button>
+  </div>
+  <div class="chat-body" id="chat-body">
+    <div class="chat-msg ai">你好！我是AI情报分析师。我已加载7天内39条情报数据，可以帮你分析机会、识别风险、提炼精华。点击下方快捷提问或输入你的问题。</div>
+  </div>
+  <div class="chat-input-row">
+    <input id="chat-input" type="text" placeholder="输入问题，AI基于当前数据分析..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">发送</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay"><div class="modal" id="modal-content"></div></div>
+
+<script>
+const API = '/api';
+let platforms = [], currentPage = 'overview', currentDrill = null;
+
+const PLATFORM_CLASS = {1:'yt',2:'xhs',3:'bili',4:'dy',5:'tt',6:'fb'};
+const SEC_LABELS = {platform:{icon:'📱',label:'主流软件'},website:{icon:'🌐',label:'网站'},people:{icon:'⭐',label:'名人'}};
+
+// === Navigation ===
+document.querySelectorAll('.nav-item').forEach(el => {
+  el.addEventListener('click', () => {
+    if (currentPage === el.dataset.page && currentPage === 'overview') return;
+    currentPage = el.dataset.page; currentDrill = null;
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+    navigate(currentPage);
+  });
+});
+
+async function navigate(page) {
+  const m = document.getElementById('main'); showLoader(m);
+  switch(page){
+    case 'digest': await renderDigest(m); break;
+    case 'intel': await renderIntel(m); break;
+      case 'builders': await renderBuilders(m); break;
+      case 'overview': await renderOverview(m); break;
+    case 'feed': await renderFeed(m); break;
+    case 'sources': await renderSources(m); break;
+    case 'insights': await renderInsights(m); break;
+    case 'opportunities': await renderOpps(m); break;
+    case 'briefs': await renderBriefs(m); break;
+  }
+}
+
+function showLoader(el){ el.innerHTML = '<div class="empty-state">⏳ 加载中...</div>'; }
+
+// === Helpers ===
+function h(s){ if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtDate(d){ if(!d) return '—'; const dt = new Date(d + (d.includes('T')?'':'T00:00:00')); if(isNaN(dt.getTime())) return String(d).slice(0,10); return dt.toLocaleDateString('zh-CN', {month:'short',day:'numeric'}); }
+function renderTags(r){ const t = (r.tags||'').split(',').filter(Boolean).slice(0,3); return t.map(tg => `<span style="background:var(--surface2);padding:1px 6px;border-radius:4px;font-size:10px;margin-right:2px">${h(tg.trim())}</span>`).join(''); }
+function urgBadge(v){ return `<span class="tag tag-urgent">${v==='urgent'?'紧急':v==='important'?'重要':v||'普通'}</span>`; }
+function sigBadge(v){ return v==='strong'?'<span class="tag tag-strong">强信号</span>':v==='weak'?'<span class="tag tag-weak">弱信号</span>':'<span style="color:var(--text3);font-size:11px">—</span>'; }
+function priBadge(v){ return {high:'🔴 高',medium:'🟡 中',low:'🟢 低'}[v]||v; }
+
+async function fetchJSON(url, method, body){
+  const opts = { headers:{'Content-Type':'application/json'} };
+  if(method) opts.method = method;
+  if(body) opts.body = JSON.stringify(body);
+  const r = await fetch(url, opts);
+  if(!r.ok) throw new Error(r.status+' '+r.statusText);
+  return r.json();
+}
+
+// === Intel Search Page ===
+async function renderIntel(container){
+  container.innerHTML = `<div class="page-title">🔎 关键词情报搜索</div>
+    <div style="display:flex;gap:10px;margin-bottom:20px">
+      <input id="intel-input" type="text" placeholder="输入关键词搜索情报，如: AI 套利 跨境 机会..." style="flex:1;padding:12px 16px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:var(--radius);font-size:15px;outline:none" onkeydown="if(event.key==='Enter')searchIntel()">
+      <button class="btn btn-primary" onclick="searchIntel()" style="padding:12px 24px;font-size:15px">🔍 搜索</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px" id="intel-quick">
+      <span style="color:var(--text3);font-size:12px;padding:6px 0">常用关键词:</span>
+      <button class="filter-btn" onclick="document.getElementById('intel-input').value='AI 套利 机会';searchIntel()">AI 套利 机会</button>
+      <button class="filter-btn" onclick="document.getElementById('intel-input').value='跨境 电商 东南亚';searchIntel()">跨境 电商 东南亚</button>
+      <button class="filter-btn" onclick="document.getElementById('intel-input').value='关税 政策 供应链';searchIntel()">关税 政策 供应链</button>
+      <button class="filter-btn" onclick="document.getElementById('intel-input').value='DeepSeek AI 开源';searchIntel()">DeepSeek AI</button>
+      <button class="filter-btn" onclick="document.getElementById('intel-input').value='量化 做空 美股';searchIntel()">量化 做空 美股</button>
+      <button class="filter-btn" onclick="document.getElementById('intel-input').value='投资 方向 下半年';searchIntel()">投资 方向</button>
+      <button class="filter-btn" onclick="document.getElementById('intel-input').value='抖音 618 直播';searchIntel()">抖音 618</button>
+      <button class="filter-btn" onclick="document.getElementById('intel-input').value='GDP 降息 美元';searchIntel()">GDP 降息 美元</button>
+    </div>
+    <div id="intel-results"></div>`;
+}
+
+async function searchIntel(){
+  const q = document.getElementById('intel-input').value.trim();
+  if(!q || q.length < 2) return;
+  const el = document.getElementById('intel-results');
+  el.innerHTML = '<div class="empty-state">🔍 搜索中...</div>';
+  try{
+    const data = await fetchJSON(API+'/intel?q='+encodeURIComponent(q));
+    if(!data.summary || !data.summary.total_matches){
+      el.innerHTML = '<div class="empty-state">📭 未找到匹配结果。尝试其他关键词或运行采集器获取最新数据。</div>'; return;
+    }
+    let html = `<div class="stats-row">
+      <div class="stat-card"><div class="sv">${data.summary.total_matches}</div><div class="sl">匹配结果</div></div>
+      <div class="stat-card"><div class="sv" style="color:var(--urgent)">${data.summary.urgent_count}</div><div class="sl">紧急信号</div></div>
+      <div class="stat-card"><div class="sv" style="color:var(--signal-strong)">${data.summary.strong_signal_count}</div><div class="sl">强机会</div></div>
+      <div class="stat-card"><div class="sv" style="font-size:14px;color:var(--accent)">${(data.summary.sections_found||[]).join(' + ')}</div><div class="sl">跨板块</div></div>
+    </div>`;
+
+    if(data.summary.related_tags && data.summary.related_tags.length){
+      html += '<div class="section-header"><h3>🏷️ 相关标签</h3></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">';
+      for(const t of data.summary.related_tags.slice(0, 12)){
+        html += `<span style="background:var(--surface2);padding:4px 10px;border-radius:12px;font-size:11px;border:1px solid var(--border);cursor:pointer" onclick="document.getElementById('intel-input').value='` + t + `';searchIntel()">${h(t)}</span>`;
+      }
+      html += '</div>';
+    }
+
+    if(data.feed_items && data.feed_items.length){
+      html += '<div class="section-header"><h3>📰 匹配信息 (按紧急度)</h3></div><div class="table-wrap"><table><thead><tr><th>标题</th><th>摘要</th><th>来源</th><th>紧急</th><th>信号</th></tr></thead><tbody>';
+      for(const f of data.feed_items.slice(0, 15)){
+        html += `<tr><td><a href="${h(f.url||'')}" target="_blank">${h(f.title)}</a></td><td style="max-width:260px;font-size:12px">${h(f.summary_cn||'—')}</td><td style="font-size:11px;white-space:nowrap">${h(f.platform_name)} · ${h(f.source_name)}</td><td>${urgBadge(f.urgency)}</td><td>${sigBadge(f.opportunity_signal)}</td></tr>`;
+      }
+      html += '</tbody></table></div>';
+    }
+
+    if(data.sources && data.sources.length){
+      html += '<div class="section-header"><h3>📡 相关信源</h3></div><div style="display:flex;gap:8px;flex-wrap:wrap">';
+      for(const s of data.sources.slice(0, 10)){
+        html += `<div class="source-chip">${h(s.platform_name||'')} / ${h(s.name)}</div>`;
+      }
+      html += '</div>';
+    }
+
+    if(data.action_suggestions && data.action_suggestions.length){
+      html += '<div class="section-header" style="margin-top:16px"><h3>⚡ 行动建议</h3></div>';
+      for(const a of data.action_suggestions){
+        html += `<div style="padding:6px 0;font-size:13px;color:var(--text2)">▸ ${h(a)}</div>`;
+      }
+    }
+
+    el.innerHTML = html;
+  }catch(e){ el.innerHTML = '<div class="empty-state">搜索失败: '+h(e.message)+'</div>'; }
+}
+
+
+// === AI Builders Page ===
+async function renderBuilders(container){
+  showLoader(container);
+  const stats = await fetchJSON(API+'/stats');
+  platforms = stats.platformStats || [];
+  const aiPlatform = platforms.find(p => p.name === 'AI Builders');
+  let digest;
+
+  // Try to get follow-builders digest
+  try {
+    const fbData = await fetchJSON(API+'/feed?platform_id='+(aiPlatform?.id||24)+'&days=7&limit=100');
+    digest = fbData;
+  } catch(e) { digest = { rows: [], total: 0 }; }
+
+  // Also get the digest summary
+  let digestSummary = null;
+  try {
+    const dResp = await fetchJSON(API+'/digest');
+    digestSummary = dResp;
+  } catch(e) {}
+
+  let html = '<div class="page-title">🏗️ AI Builders Digest</div>';
+  html += '<div style="color:var(--text2);font-size:13px;margin-bottom:20px">追踪AI领域真正在构建产品/做研究的人 — Follow Builders, Not Influencers</div>';
+
+  if (digest.rows && digest.rows.length) {
+    html += `<div class="stats-row">
+      <div class="stat-card"><div class="sv">${digest.total}</div><div class="sl">7天内信号</div></div>
+      <div class="stat-card"><div class="sv" style="color:var(--signal-strong)">${digest.rows.filter(r=>r.opportunity_signal==='strong').length}</div><div class="sl">强信号</div></div>
+      <div class="stat-card"><div class="sv" style="color:var(--urgent)">${digest.rows.filter(r=>r.urgency==='urgent'||r.urgency==='important').length}</div><div class="sl">重要/紧急</div></div>
+      <div class="stat-card"><div class="sv" style="font-size:14px">${aiPlatform?.source_count||33}</div><div class="sl">追踪Builder</div></div>
+    </div>`;
+
+    // Group by source
+    const grouped = {};
+    for(const r of digest.rows) {
+      const src = r.source_name || 'Unknown';
+      if(!grouped[src]) grouped[src] = [];
+      grouped[src].push(r);
+    }
+
+    html += '<div class="section-header"><h3>📡 Builder 信号流</h3></div>';
+    for(const [src, items] of Object.entries(grouped).slice(0, 25)){
+      html += `<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px">
+        <div style="font-weight:700;font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:8px">
+          <span>${h(src)}</span>
+          <span style="font-size:10px;color:var(--text3);font-weight:400">${items.length} signals</span>
+        </div>`;
+      for(const item of items.slice(0, 5)){
+        const cls = item.opportunity_signal==='strong'?'tag-strong':'tag-weak';
+        html += `<div style="padding:6px 0;border-top:1px solid var(--border);font-size:12px">
+          <div style="display:flex;gap:6px;align-items:flex-start;margin-bottom:3px">
+            <span class="tag ${cls}" style="flex-shrink:0;font-size:9px">${item.opportunity_signal==='strong'?'⚡':'•'}</span>
+            <a href="${h(item.url)}" target="_blank" style="font-size:12px">${h(item.title.slice(0,80))}</a>
+          </div>
+          <div style="color:var(--text3);font-size:11px;margin-left:26px">${h((item.original_content||'').slice(0,150))}</div>
+        </div>`;
+      }
+      html += '</div>';
+    }
+  } else {
+    html += '<div class="empty-state">🏗️ 暂无AI Builder数据。运行 <code>node intel-hub/collect-follow-builders.mjs</code> 导入follow-builders源数据。</div>';
+  }
+
+  // Quick import button
+  html += `<div style="margin-top:16px;display:flex;gap:8px">
+    <button class="btn btn-secondary" onclick="alert('Run: node intel-hub/collect-follow-builders.mjs')">📥 导入最新AI Builder数据</button>
+    <span style="font-size:11px;color:var(--text3);padding:8px 0">追踪25位AI Builder · 6个播客 · 2个技术博客</span>
+  </div>`;
+
+  container.innerHTML = html;
+}
+
+
+// === Digest (精华) Page ===
+async function renderDigest(container){
+  showLoader(container);
+  let digest;
+  try { digest = await fetchJSON(API+'/digest'); } catch(e) {
+    container.innerHTML = '<div class="empty-state">⚠️ 加载精华失败: '+h(e.message)+'</div>'; return;
+  }
+  if (!digest.total_items) {
+    container.innerHTML = '<div class="page-title">🧠 精华摘要</div><div class="empty-state">暂无7天内信息。运行 collect.mjs 采集后再查看。</div>'; return;
+  }
+
+  let html = `<div class="page-title">🧠 7天情报精华</div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="sv">${digest.total_items}</div><div class="sl">信息总量</div></div>
+      <div class="stat-card"><div class="sv" style="color:var(--urgent)">${digest.urgent_count}</div><div class="sl">紧急信号</div></div>
+      <div class="stat-card"><div class="sv" style="color:var(--signal-strong)">${digest.strong_signals}</div><div class="sl">强机会</div></div>
+      <div class="stat-card"><div class="sv" style="color:var(--accent)">${digest.theme_clusters.length}</div><div class="sl">主题聚类</div></div>
+    </div>`;
+
+  // Cross-section resonance
+  if (digest.cross_section_resonance && digest.cross_section_resonance.length) {
+    html += '<div class="section-header"><h3>🔗 跨板块共振信号</h3></div><div class="resonance-bar">';
+    for (const r of digest.cross_section_resonance.slice(0, 8)) {
+      html += `<div class="resonance-chip"><span class="rc-tag">${h(r.tag)}</span><span class="rc-count">${r.frequency}次 · ${r.sections.join('+')}</span></div>`;
+    }
+    html += '</div>';
+  }
+
+  // Theme clusters as cards
+  html += '<div class="section-header"><h3>📊 主题聚类</h3></div><div class="cluster-grid">';
+  for (const tc of digest.theme_clusters.slice(0, 6)) {
+    html += `<div class="cluster-card">
+      <div class="cc-header"><span class="cc-name">${h(tc.theme)}</span><span class="cc-stats">${tc.item_count}条 · 🔴${tc.urgent_count} · ⚡${tc.strong_count}</span></div>`;
+    for (const t of (tc.sample_titles||[]).slice(0, 4)) {
+      html += `<div class="cc-item">${h(t)}</div>`;
+    }
+    html += '</div>';
+  }
+  html += '</div>';
+
+  // 72-hour action list
+  if (digest.action_list && digest.action_list.length) {
+    html += `<div class="section-header"><h3>⚡ 72小时行动清单</h3></div>
+      <div class="action-list">
+      <h4>🔴 以下信号时间窗口紧迫，建议优先处理</h4>`;
+    digest.action_list.forEach((a, i) => {
+      html += `<div class="action-item"><span class="action-num">${i+1}.</span><div><div>${h(a.action)}</div><span class="action-src">来源: ${h(a.source)}</span></div></div>`;
+    });
+    html += '</div>';
+  }
+
+  // Key people opinions
+  if (digest.key_people && digest.key_people.length) {
+    html += '<div class="section-header"><h3>🧠 关键人物观点</h3></div><div class="table-wrap"><table><thead><tr><th>人物</th><th>核心观点</th><th>紧急度</th></tr></thead><tbody>';
+    for (const p of digest.key_people) {
+      html += `<tr><td style="white-space:nowrap;font-weight:600">${h(p.person)}</td><td>${h(p.opinion||'')}</td><td>${urgBadge(p.urgency)}</td></tr>`;
+    }
+    html += '</tbody></table></div>';
+  }
+
+  // Mind map
+  if (digest.mind_map) {
+    html += '<div class="section-header"><h3>🗺️ 思维导图</h3></div><div class="mind-map">';
+    html += `<div class="mind-root">${h(digest.mind_map.root)}</div>`;
+    for (const branch of (digest.mind_map.children || [])) {
+      html += `<div class="mind-branch">
+        <div class="mind-branch-name">📌 ${h(branch.name)}</div>`;
+      for (const leaf of (branch.children || []).slice(0, 6)) {
+        html += `<div class="mind-leaf"><span class="sig">${(leaf.name||'').slice(0,2)}</span><div><span class="tit">${h((leaf.name||'').slice(2))}</span>${leaf.detail?`<span class="det">${h(leaf.detail)}</span>`:''}</div></div>`;
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+
+  container.innerHTML = html;
+}
+
+// === Overview Page ===
+async function renderOverview(container){
+  const stats = await fetchJSON(API + '/stats');
+  platforms = stats.platformStats || [];
+  const ss = stats.sectionStats || [];
+  const weekTotal = stats.weekFeed?.total || 0;
+
+  let html = `<div class="page-title">📊 全球情报总览</div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="sv">${stats.sources.active}</div><div class="sl">活跃信息源</div></div>
+      <div class="stat-card"><div class="sv" style="color:var(--accent)">${weekTotal}</div><div class="sl">7天内信息</div></div>
+      <div class="stat-card"><div class="sv" style="color:var(--signal-strong)">${stats.feed.strong_signals}</div><div class="sl">强机会信号</div></div>
+      <div class="stat-card"><div class="sv" style="color:var(--urgent)">${stats.feed.unprocessed}</div><div class="sl">待处理</div></div>
+      <div class="stat-card"><div class="sv">${stats.insights.total}</div><div class="sl">洞察</div></div>
+    </div>`;
+
+  for(const sec of ss){
+    const label = SEC_LABELS[sec.section] || {icon:'📦',label:sec.section};
+    const secCls = 'sec-'+sec.section;
+    html += `<div class="section-block">
+      <div class="section-header">
+        <span class="section-icon">${label.icon}</span>
+        <span class="section-title">${label.label}板块</span>
+        <span class="section-badge">${sec.total_sources}源 · 7天${sec.week_feed}条</span>
+      </div>
+      <div class="section-card-grid">`;
+
+    for(const p of sec.platforms || []){
+      const cls = sec.section === 'platform' ? (PLATFORM_CLASS[p.id] || secCls) : secCls;
+      const sc = p.strong_count || 0;
+      html += `<div class="group-card ${cls}" onclick="drillInto(${p.id},'${sec.section}')">
+        <div class="gc-header">
+          <span class="gc-icon">${p.icon || label.icon}</span>
+          <div>
+            <div class="gc-name">${h(p.name)}</div>
+            <div style="font-size:11px;color:var(--text3)">${p.source_count} 个信息源</div>
+          </div>
+        </div>
+        <div class="gc-meta">
+          <span>7天 <strong>${p.week_count}</strong> 条</span>
+          <span>总 <strong>${p.feed_count}</strong> 条</span>
+          ${sc>0?`<span style="color:var(--signal-strong)"><strong>${sc}</strong> 强信号</span>`:''}
+        </div>
+      </div>`;
+    }
+    html += `</div></div>`;
+  }
+
+  html += `<div class="section-header" style="margin-top:8px"><span class="section-icon">⚡</span> <span class="section-title">最近紧急信号</span></div><div id="urgent-feed"></div>`;
+  container.innerHTML = html;
+  renderUrgentFeed();
+}
+
+async function renderUrgentFeed(){
+  const el = document.getElementById('urgent-feed'); if(!el) return;
+  try{
+    const data = await fetchJSON(API+'/feed?urgency=urgent&days=7&limit=5');
+    if(!data.rows.length){ el.innerHTML = '<div style="color:var(--text3);padding:12px">暂无紧急信号</div>'; return; }
+    el.innerHTML = '<div class="table-wrap"><table><thead><tr><th>标题</th><th>来源</th><th>标签</th><th>时间</th></tr></thead><tbody>'+
+      data.rows.map(r => `<tr><td><a href="${h(r.url)}" target="_blank">${h(r.title)}</a></td><td>${h(r.source_name)}</td><td>${renderTags(r)}</td><td style="white-space:nowrap">${fmtDate(r.collected_at)}</td></tr>`).join('')+
+      '</tbody></table></div>';
+  }catch(e){ el.innerHTML = '<div style="color:var(--urgent)">加载失败</div>'; }
+}
+
+// === Drill Into Platform/Group ===
+async function drillInto(pid, section){
+  currentDrill = {pid, section};
+  const p = platforms.find(x => x.id === pid) || {};
+  const main = document.getElementById('main'); showLoader(main);
+
+  const [data, pData] = await Promise.all([
+    fetchJSON(API+'/feed?platform_id='+pid+'&days=7&limit=60'),
+    fetchJSON(API+'/platforms?id='+pid)
+  ]);
+
+  main.innerHTML = `
+    <div class="back-btn" onclick="navigate('overview')">← 返回总览</div>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+      <span style="font-size:40px">${p.icon||'📦'}</span>
+      <div><div class="page-title">${h(p.name)}</div>
+      <div style="color:var(--text2);font-size:13px">${p.source_count} 个信息源 · 7天内 ${p.week_count} 条</div></div>
+    </div>
+    <div class="section-header"><h3>🎯 信息源</h3></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px">${(pData?.sources||[]).map(s => `<span class="source-chip">${h(s.name)}</span>`).join('')}</div>
+    <div class="section-header"><h3>📰 7天内信息 (${data.total})</h3></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>标题</th><th>摘要</th><th>紧急度</th><th>信号</th><th>日期</th></tr></thead>
+      <tbody>${data.rows.length ? data.rows.map(r => `<tr>
+        <td><a href="${h(r.url)}" target="_blank">${h(r.title)}</a></td>
+        <td style="max-width:300px">${h(r.summary_cn||'—')}</td>
+        <td>${urgBadge(r.urgency)}</td><td>${sigBadge(r.opportunity_signal)}</td>
+        <td style="white-space:nowrap">${fmtDate(r.collected_at)}</td>
+      </tr>`).join('') : '<tr><td colspan="5" class="empty-state">7天内暂无信息</td></tr>'}</tbody>
+    </table></div>`;
+}
+
+// === Feed Page ===
+let feedPid = 'all', feedSection = '';
+
+async function renderFeed(container){
+  const stats = await fetchJSON(API+'/stats');
+  platforms = stats.platformStats || [];
+  const ss = stats.sectionStats || [];
+
+  let html = `<div class="page-title">📰 信息流 <span style="font-size:13px;color:var(--text2);font-weight:400">(默认7天)</span></div>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-sec="" onclick="setFeedSection('')">全部</button>`;
+  for(const sec of ss){
+    const label = SEC_LABELS[sec.section] || {icon:'📦',label:sec.section};
+    html += `<button class="filter-btn" data-sec="${sec.section}" onclick="setFeedSection('${sec.section}')">${label.icon} ${label.label}</button>`;
+  }
+  html += `<span style="flex:1"></span>
+      <select id="feed-pid" onchange="setFeedPid(this.value)" style="padding:6px 10px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:20px;font-size:13px">
+        <option value="all">全部组</option>
+      </select>
+      <select id="feed-urg" onchange="loadFeedTable()" style="padding:6px 10px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:20px;font-size:13px">
+        <option value="">全部紧急度</option><option value="urgent">紧急</option><option value="important">重要</option><option value="normal">普通</option>
+      </select>
+      <select id="feed-sig" onchange="loadFeedTable()" style="padding:6px 10px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:20px;font-size:13px">
+        <option value="">全部信号</option><option value="strong">强信号</option><option value="weak">弱信号</option><option value="none">无</option>
+      </select>
+    </div>
+    <div id="feed-table-container"></div>`;
+  container.innerHTML = html;
+  feedSection = ''; feedPid = 'all';
+  updateFeedPlatformDropdown();
+  await loadFeedTable();
+}
+
+function setFeedSection(sec){
+  feedSection = sec;
+  document.querySelectorAll('.filter-btn[data-sec]').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`.filter-btn[data-sec="${sec}"]`);
+  if(btn) btn.classList.add('active');
+  updateFeedPlatformDropdown();
+  loadFeedTable();
+}
+
+function setFeedPid(pid){ feedPid = pid; loadFeedTable(); }
+
+function updateFeedPlatformDropdown(){
+  const sel = document.getElementById('feed-pid'); if(!sel) return;
+  const prevPid = feedPid;
+  sel.innerHTML = '<option value="all">全部组</option>';
+  const filtered = feedSection ? platforms.filter(p => p.section === feedSection) : platforms;
+  for(const p of filtered) sel.innerHTML += `<option value="${p.id}" ${prevPid==String(p.id)?'selected':''}>${p.icon||''} ${h(p.name)}</option>`;
+  // If previously selected platform is no longer in filtered list, reset to all
+  if(prevPid !== 'all' && !filtered.find(p => String(p.id) === String(prevPid))) {
+    feedPid = 'all';
+  }
+}
+
+async function loadFeedTable(){
+  const el = document.getElementById('feed-table-container'); if(!el) return;
+  const urg = document.getElementById('feed-urg')?.value||'';
+  const sig = document.getElementById('feed-sig')?.value||'';
+  let url = API+'/feed?days=7&limit=50';
+  if(feedSection) url += '&section='+feedSection;
+  if(feedPid !== 'all') url += '&platform_id='+feedPid;
+  if(urg) url += '&urgency='+urg;
+  if(sig) url += '&signal='+sig;
+  try{
+    const data = await fetchJSON(url);
+    if(!data.rows.length){ el.innerHTML = '<div class="empty-state">📭 无匹配信息</div>'; return; }
+    el.innerHTML = `<div class="table-wrap" style="max-height:70vh;overflow-y:auto"><table>
+      <thead><tr><th>标题</th><th>组</th><th>来源</th><th>摘要</th><th>标签</th><th>紧急</th><th>信号</th><th>日期</th></tr></thead>
+      <tbody>${data.rows.map(r => {
+        const p = platforms.find(x => x.id === r.platform_id) || {};
+        return `<tr><td><a href="${h(r.url)}" target="_blank">${h(r.title)}</a></td>
+          <td style="white-space:nowrap;font-size:12px">${p.icon||''} ${h(p.name||r.platform_section||'')}</td>
+          <td style="white-space:nowrap;font-size:12px">${h(r.source_name)}</td>
+          <td style="max-width:240px;font-size:12px">${h(r.summary_cn||'—')}</td>
+          <td>${renderTags(r)}</td><td>${urgBadge(r.urgency)}</td><td>${sigBadge(r.opportunity_signal)}</td>
+          <td style="white-space:nowrap;font-size:11px">${fmtDate(r.collected_at)}</td></tr>`;
+      }).join('')}</tbody></table></div>`;
+  }catch(e){ el.innerHTML = '<div class="empty-state">加载失败: '+h(e.message)+'</div>'; }
+}
+
+// === Sources Page ===
+async function renderSources(container){
+  const stats = await fetchJSON(API+'/stats');
+  platforms = stats.platformStats || [];
+  const ss = stats.sectionStats || [];
+  const allSources = await fetchJSON(API+'/sources');
+
+  let html = `<div class="page-title">📡 信息源管理</div>
+    <button class="btn btn-primary" onclick="showSourceModal()" style="margin-bottom:16px">+ 添加信息源</button>`;
+
+  for(const sec of ss){
+    const label = SEC_LABELS[sec.section] || {icon:'📦',label:sec.section};
+    html += `<div class="section-block">
+      <div class="section-header">
+        <span class="section-icon">${label.icon}</span>
+        <span class="section-title">${label.label}板块</span>
+        <span class="section-badge">${sec.total_sources} 源</span>
+      </div>`;
+
+    const secPlatforms = platforms.filter(p => p.section === sec.section);
+    for(const p of secPlatforms){
+      const pSources = Array.isArray(allSources) ? allSources.filter(s => s.platform_id === p.id) : [];
+      html += `<div style="margin-bottom:16px">
+        <div style="font-weight:600;font-size:14px;margin-bottom:8px;color:var(--text)">${p.icon||''} ${h(p.name)} <span style="font-size:11px;color:var(--text3)">${pSources.length}个</span></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>名称</th><th>类型</th><th>语言</th><th>地区</th><th>优先级</th><th>状态</th><th>最近采集</th><th></th></tr></thead>
+          <tbody>`;
+      for(const s of pSources){
+        html += `<tr>
+          <td><a href="${h(s.url)}" target="_blank">${h(s.name)}</a></td>
+          <td>${h(s.type)}</td><td>${h(s.language)}</td><td>${h(s.region)}</td>
+          <td>${priBadge(s.priority)}</td>
+          <td>${s.status==='active'?'<span style="color:var(--signal-strong)">●</span>':'<span style="color:var(--text3)">○</span>'} ${h(s.status)}</td>
+          <td style="font-size:11px">${fmtDate(s.last_checked)}</td>
+          <td><button class="btn btn-secondary" style="font-size:11px;padding:3px 8px" onclick="showSourceModal(${s.id})">编辑</button></td>
+        </tr>`;
+      }
+      html += '</tbody></table></div></div>';
+    }
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+
+// === Insights / Opportunities / Briefs ===
+async function renderInsights(container){
+  const data = await fetchJSON(API+'/insights');
+  container.innerHTML = `<div class="page-title">💡 洞察</div><button class="btn btn-primary" onclick="showInsightModal()" style="margin-bottom:16px">+ 添加洞察</button>`;
+  if(!data.length){ container.innerHTML += '<div class="empty-state">暂无洞察</div>'; return; }
+  container.innerHTML += `<div class="table-wrap"><table>
+    <thead><tr><th>标题</th><th>类型</th><th>分类</th><th>评分</th><th>置信度</th><th>状态</th><th>时间</th><th></th></tr></thead>
+    <tbody>${data.map(r => `<tr>
+      <td>${h(r.title)}</td><td>${h(r.analysis_type)}</td><td>${h(r.category)}</td>
+      <td>${r.opportunity_score}/10</td><td>${h(r.confidence)}</td><td>${h(r.status)}</td>
+      <td style="font-size:11px;white-space:nowrap">${fmtDate(r.created_at)}</td>
+      <td><button class="btn btn-secondary" style="font-size:11px;padding:3px 8px" onclick="showInsightModal(${r.id})">编辑</button></td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+
+async function renderOpps(container){
+  const data = await fetchJSON(API+'/opportunities');
+  container.innerHTML = `<div class="page-title">🚀 机会追踪</div><button class="btn btn-primary" onclick="showOppModal()" style="margin-bottom:16px">+ 添加机会</button>`;
+  if(!data.length){ container.innerHTML += '<div class="empty-state">暂无机会</div>'; return; }
+  container.innerHTML += `<div class="table-wrap"><table>
+    <thead><tr><th>标题</th><th>分类</th><th>潜在价值</th><th>时间窗口</th><th>所需投入</th><th>状态</th><th>截止日</th></tr></thead>
+    <tbody>${data.map(r => `<tr>
+      <td><strong>${h(r.title)}</strong></td><td>${h(r.category)}</td><td>${h(r.potential_value)}</td>
+      <td>${h(r.time_window)}</td><td>${h(r.effort_required)}</td><td>${h(r.status)}</td>
+      <td style="white-space:nowrap">${fmtDate(r.deadline)}</td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+
+async function renderBriefs(container){
+  const data = await fetchJSON(API+'/briefs');
+  container.innerHTML = '<div class="page-title">📋 每日简报</div>';
+  if(!data.length){ container.innerHTML += '<div class="empty-state">暂无简报。运行 <code>node intel-hub/analyze.mjs --brief</code> 生成</div>'; return; }
+  container.innerHTML += data.map(b => `<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px">
+    <div style="font-size:16px;font-weight:700;margin-bottom:8px">${h(b.title)}</div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:8px">${h(b.date)} · ${h(b.status)}</div>
+    <div style="color:var(--text2);font-size:13px;margin-bottom:6px"><strong>市场信号：</strong>${h(b.market_signals)}</div>
+    <div style="color:var(--text2);font-size:13px"><strong>今日聚焦：</strong>${h(b.daily_focus)}</div>
+    ${b.full_content ? `<div style="margin-top:12px;white-space:pre-wrap;font-size:13px;line-height:1.6">${h(b.full_content)}</div>` : ''}
+  </div>`).join('');
+}
+
+// === Source Modal ===
+async function showSourceModal(id){
+  const overlay = document.getElementById('modal-overlay');
+  const content = document.getElementById('modal-content');
+  let src = {};
+  if(id){ try{ src = await fetchJSON(API+'/sources?id='+id); }catch(e){} }
+  const stats = await fetchJSON(API+'/stats');
+  platforms = stats.platformStats || [];
+
+  content.innerHTML = `<h3>${id?'编辑':'添加'}信息源</h3>
+    <label>板块</label>
+    <select id="mf-section" onchange="updateSrcPlatforms()">
+      <option value="platform" ${src.section==='platform'?'selected':''}>📱 主流软件</option>
+      <option value="website" ${src.section==='website'?'selected':''}>🌐 网站</option>
+      <option value="people" ${src.section==='people'?'selected':''}>⭐ 名人</option>
+    </select>
+    <label>归属组</label>
+    <select id="mf-platform"></select>
+    <label>名称</label><input id="mf-name" value="${h(src.name||'')}">
+    <label>URL</label><input id="mf-url" value="${h(src.url||'')}">
+    <label>类型</label>
+    <select id="mf-type">
+      <option value="website" ${src.type==='website'?'selected':''}>网站</option>
+      <option value="RSS" ${src.type==='RSS'?'selected':''}>RSS</option>
+      <option value="social" ${src.type==='social'?'selected':''}>社交媒体</option>
+      <option value="video" ${src.type==='video'?'selected':''}>视频</option>
+      <option value="blog" ${src.type==='blog'?'selected':''}>博客</option>
+      <option value="podcast" ${src.type==='podcast'?'selected':''}>播客</option>
+      <option value="news" ${src.type==='news'?'selected':''}>新闻</option>
+    </select>
+    <label>语言</label><input id="mf-language" value="${h(src.language||'auto')}">
+    <label>地区</label><input id="mf-region" value="${h(src.region||'')}">
+    <label>优先级</label>
+    <select id="mf-priority">
+      <option value="high" ${src.priority==='high'?'selected':''}>高</option>
+      <option value="medium" ${src.priority==='medium'?'selected':''}>中</option>
+      <option value="low" ${src.priority==='low'?'selected':''}>低</option>
+    </select>
+    <label>状态</label>
+    <select id="mf-status">
+      <option value="active" ${src.status==='active'?'selected':''}>活跃</option>
+      <option value="inactive" ${src.status==='inactive'?'selected':''}>暂停</option>
+    </select>
+    <label>备注</label><textarea id="mf-notes">${h(src.notes||'')}</textarea>
+    <div class="modal-actions">
+      ${id?'<button class="btn btn-danger" onclick="deleteSource('+id+')">删除</button>':''}
+      <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveSource('${id||''}')">保存</button>
+    </div>`;
+  overlay.classList.add('show');
+  updateSrcPlatforms(src.platform_id);
+}
+
+function updateSrcPlatforms(selectedPid){
+  const sel = document.getElementById('mf-platform'); if(!sel) return;
+  const section = document.getElementById('mf-section')?.value || 'platform';
+  const filtered = platforms.filter(p => p.section === section);
+  sel.innerHTML = filtered.map(p => `<option value="${p.id}" ${selectedPid===p.id?'selected':''}>${p.icon||''} ${h(p.name)}</option>`).join('');
+}
+
+async function saveSource(id){
+  const body = {
+    section: document.getElementById('mf-section').value,
+    platform_id: parseInt(document.getElementById('mf-platform').value),
+    name: document.getElementById('mf-name').value,
+    url: document.getElementById('mf-url').value,
+    type: document.getElementById('mf-type').value,
+    language: document.getElementById('mf-language').value,
+    region: document.getElementById('mf-region').value,
+    priority: document.getElementById('mf-priority').value,
+    status: document.getElementById('mf-status').value,
+    notes: document.getElementById('mf-notes').value,
+  };
+  await fetchJSON(API+'/sources'+(id?'?id='+id:''), id?'PUT':'POST', body);
+  closeModal(); navigate('sources');
+}
+
+async function deleteSource(id){
+  if(!confirm('确认删除此信息源？')) return;
+  await fetchJSON(API+'/sources?id='+id, 'DELETE');
+  closeModal(); navigate('sources');
+}
+
+// === Insight Modal ===
+async function showInsightModal(id){
+  const overlay = document.getElementById('modal-overlay'), content = document.getElementById('modal-content');
+  let ins = {};
+  if(id){ const data = await fetchJSON(API+'/insights'); ins = data.find(x => x.id===id)||{}; }
+  content.innerHTML = `<h3>${id?'编辑':'添加'}洞察</h3>
+    <label>标题</label><input id="mi-title" value="${h(ins.title||'')}">
+    <label>类型</label><select id="mi-type">
+      <option value="trend" ${ins.analysis_type==='trend'?'selected':''}>趋势</option>
+      <option value="opportunity" ${ins.analysis_type==='opportunity'?'selected':''}>机会</option>
+      <option value="risk" ${ins.analysis_type==='risk'?'selected':''}>风险</option>
+    </select>
+    <label>分类</label><input id="mi-category" value="${h(ins.category||'')}">
+    <label>关联Feed ID (逗号分隔)</label><input id="mi-ids" value="${h(ins.related_feed_ids||'')}">
+    <label>内容</label><textarea id="mi-content">${h(ins.content||'')}</textarea>
+    <label>机会评分 (1-10)</label><input id="mi-score" type="number" min="1" max="10" value="${ins.opportunity_score||5}">
+    <label>置信度</label><select id="mi-conf"><option value="high" ${ins.confidence==='high'?'selected':''}>高</option><option value="medium" ${ins.confidence==='medium'?'selected':''}>中</option><option value="low" ${ins.confidence==='low'?'selected':''}>低</option></select>
+    <div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveInsight('${id||''}')">保存</button></div>`;
+  overlay.classList.add('show');
+}
+
+async function saveInsight(id){
+  const body = {
+    title: document.getElementById('mi-title').value,
+    analysis_type: document.getElementById('mi-type').value,
+    category: document.getElementById('mi-category').value,
+    related_feed_ids: document.getElementById('mi-ids').value,
+    content: document.getElementById('mi-content').value,
+    opportunity_score: parseInt(document.getElementById('mi-score').value),
+    confidence: document.getElementById('mi-conf').value,
+  };
+  await fetchJSON(API+'/insights'+(id?'?id='+id:''), id?'PUT':'POST', body);
+  closeModal(); navigate('insights');
+}
+
+async function showOppModal(){
+  const overlay = document.getElementById('modal-overlay'), content = document.getElementById('modal-content');
+  content.innerHTML = `<h3>添加机会</h3>
+    <label>标题</label><input id="mo-title">
+    <label>分类</label><input id="mo-category">
+    <label>潜在价值</label><input id="mo-value">
+    <label>时间窗口</label><input id="mo-window">
+    <label>所需投入</label><input id="mo-effort">
+    <label>截止日</label><input id="mo-deadline" type="date">
+    <div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveOpp()">保存</button></div>`;
+  overlay.classList.add('show');
+}
+
+async function saveOpp(){
+  const body = {
+    title: document.getElementById('mo-title').value,
+    category: document.getElementById('mo-category').value,
+    potential_value: document.getElementById('mo-value').value,
+    time_window: document.getElementById('mo-window').value,
+    effort_required: document.getElementById('mo-effort').value,
+    deadline: document.getElementById('mo-deadline').value,
+  };
+  await fetchJSON(API+'/opportunities', 'POST', body);
+  closeModal(); navigate('opportunities');
+}
+
+function closeModal(){ document.getElementById('modal-overlay').classList.remove('show'); }
+document.getElementById('modal-overlay').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+
+// === AI Chat ===
+function toggleChat(){
+  const panel = document.getElementById('chat-panel');
+  const btn = document.getElementById('chat-toggle');
+  panel.classList.toggle('open');
+  btn.classList.toggle('active');
+  btn.textContent = panel.classList.contains('open') ? '✕' : '💬';
+}
+
+async function askAI(question){
+  document.getElementById('chat-input').value = question;
+  await sendChat();
+}
+
+async function sendChat(){
+  const input = document.getElementById('chat-input');
+  const question = input.value.trim();
+  if(!question) return;
+  const body = document.getElementById('chat-body');
+
+  // Add user message
+  body.innerHTML += `<div class="chat-msg user">${h(question)}</div>`;
+  input.value = '';
+  body.scrollTop = body.scrollHeight;
+
+  // Add loading
+  const loadId = 'load-' + Date.now();
+  body.innerHTML += `<div class="chat-msg ai" id="${loadId}">⏳ 分析中...</div>`;
+  body.scrollTop = body.scrollHeight;
+
+  try {
+    const resp = await fetchJSON(API+'/chat', 'POST', { question });
+    const loadEl = document.getElementById(loadId);
+    if(!loadEl) return;
+
+    // Build response from context data
+    let answer = '';
+    const ctx = resp.context || {};
+    const stats = ctx.stats || {};
+
+    if(/机会|opportunity|action|行动|今天/i.test(question)){
+      answer = `**基于当前${stats.total}条情报的分析：**\n\n`;
+      if(ctx.relevant_items && ctx.relevant_items.length){
+        answer += `找到 ${ctx.relevant_items.length} 条相关信息：\n\n`;
+        for(const item of ctx.relevant_items.slice(0,5)){
+          answer += `**${item.urgency==='urgent'?'🔴':item.urgency==='important'?'🟡':'🟢'} ${item.title}**\n`;
+          answer += `> ${item.summary_cn}\n`;
+          answer += `来源: ${item.source_name} · 信号: ${item.opportunity_signal==='strong'?'⚡强':'—'}\n\n`;
+        }
+      }
+      if(ctx.trending_tags && ctx.trending_tags.length){
+        answer += `**热门主题：**\n`;
+        for(const t of ctx.trending_tags.slice(0,5)){
+          answer += `- ${t.tag}: ${t.count}次出现 (紧急${t.urgent}, 强信号${t.strong})\n`;
+        }
+      }
+    } else if(/共振|cross|板块|section/i.test(question)){
+      answer = `**跨板块共振分析：**\n\n`;
+      if(ctx.trending_tags && ctx.trending_tags.length){
+        answer += `高频标签 (出现在多个板块):\n`;
+        for(const t of ctx.trending_tags.slice(0,8)){
+          answer += `- **${t.tag}**: ${t.count}次\n`;
+        }
+      }
+      if(ctx.relevant_items && ctx.relevant_items.length){
+        answer += `\n相关条目:\n`;
+        for(const item of ctx.relevant_items.slice(0,3)){
+          answer += `- [${item.platform_name}] ${item.title}\n`;
+        }
+      }
+    } else if(/紧急|urgent|action/i.test(question)){
+      answer = `**⚡ 紧急行动建议：**\n\n`;
+      const urgentItems = (ctx.relevant_items||[]).filter(i => i.urgency==='urgent');
+      if(urgentItems.length){
+        for(const item of urgentItems.slice(0,5)){
+          answer += `**${item.title}**\n> ${item.summary_cn}\n来源: ${item.source_name} · ${item.platform_name}\n\n`;
+        }
+      } else {
+        answer += `当前7天内共有 ${stats.urgent||0} 条紧急信号：\n`;
+        answer += `建议运行 "node intel-hub/digest.mjs" 查看完整精华摘要。\n`;
+      }
+    } else {
+      // Default: intelligent summary
+      answer = `**AI分析结果** (基于${stats.total}条7天数据, ${stats.urgent}条紧急):\n\n`;
+      if(ctx.relevant_items && ctx.relevant_items.length){
+        answer += `与"${question}"最相关的信息：\n\n`;
+        for(const item of ctx.relevant_items.slice(0,5)){
+          answer += `- **${item.title}** [${item.urgency}/${item.opportunity_signal}]\n  ${item.summary_cn}\n\n`;
+        }
+      } else {
+        answer += `未找到与"${question}"直接匹配的信息。\n\n`;
+        answer += `建议：\n1. 尝试更具体的关键词\n2. 查看🧠精华页获取全局视角\n3. 运行 collect.mjs 采集更多数据\n`;
+      }
+    }
+
+    answer += `\n_分析时间: ${new Date().toLocaleTimeString('zh-CN')} · 数据窗口: 7天_`;
+    loadEl.innerHTML = answer.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  } catch(e){
+    const loadEl = document.getElementById(loadId);
+    if(loadEl) loadEl.innerHTML = `❌ 分析失败: ${h(e.message)}`;
+  }
+  body.scrollTop = body.scrollHeight;
+}
+
+// === Init ===
+navigate('digest');
+</script>
+</body>
+</html>

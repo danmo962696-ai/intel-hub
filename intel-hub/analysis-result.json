@@ -1,0 +1,7 @@
+[
+  {"id":1,"summary_cn":"Valve发布Steam手柄CAD文件，采用知识共享许可，开源硬件社区重大利好","key_points":"Valve,Steam手柄,CAD文件,开源硬件,知识共享许可,社区创新","urgency":"important","opportunity_signal":"weak","tags":"开源,硬件,游戏,Valve"},
+  {"id":2,"summary_cn":"职场中如何显得高效——关于表面功夫与实质产出的讨论","key_points":"职场效率,表面功夫,产出衡量,远程工作文化","urgency":"normal","opportunity_signal":"none","tags":"职场,效率,文化"},
+  {"id":3,"summary_cn":"利用ZFS、iSCSI和PXE实现无盘Linux启动方案，降低企业硬件成本","key_points":"ZFS,iSCSI,PXE,无盘启动,Linux,基础设施成本","urgency":"normal","opportunity_signal":"weak","tags":"Linux,基础设施,ZFS,成本优化"},
+  {"id":4,"summary_cn":"永续计算原则——低能耗、长寿命软件和硬件的设计哲学","key_points":"永续计算,低能耗,软件寿命,硬件持续性,环保技术","urgency":"normal","opportunity_signal":"weak","tags":"可持续,计算,环保,设计哲学"},
+  {"id":5,"summary_cn":"SQLite被美国国会图书馆推荐为存储格式，轻量数据库的里程碑式认可","key_points":"SQLite,国会图书馆,存储格式,数据库,官方认可,文件格式标准","urgency":"important","opportunity_signal":"weak","tags":"SQLite,数据库,标准,存储"}
+]
