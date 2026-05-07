@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, extname, resolve } from 'node:path';
+import { hostname } from 'node:os';
 import Database from 'better-sqlite3';
 import { fileURLToPath } from 'node:url';
 
@@ -569,7 +570,10 @@ const server = createServer(async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3456;
-server.listen(PORT, () => console.log(`Intel Hub running at http://localhost:${PORT}`));
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Intel Hub running at http://localhost:${PORT}`);
+  console.log(`LAN: http://${hostname()}:${PORT} (same-WiFi devices can access)`);
+});
 
 // Graceful shutdown
 process.on('SIGINT', () => { console.log('\nShutting down...'); db.close(); server.close(); process.exit(0); });

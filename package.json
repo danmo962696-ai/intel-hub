@@ -9,11 +9,10 @@
     "analyze": "node intel-hub/analyze.mjs",
     "digest": "node intel-hub/digest.mjs"
   },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
-    "better-sqlite3": "^12.9.0",
-    "playwright-extra": "^4.3.6",
-    "puppeteer": "^24.43.0",
-    "puppeteer-extra-plugin-stealth": "^2.11.2",
-    "tesseract.js": "^7.0.0"
+    "better-sqlite3": "^12.9.0"
   }
 }
